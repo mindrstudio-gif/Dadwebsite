@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Legacy Journey</title>
+<meta name="description" content="A cinematic tribute to Dad.">
+
+<!-- Google Fonts: Bebas Neue (bold display / broadcast feel) + Inter (clean body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =========================================================
+     LOADING SCREEN — shown until fonts/assets are ready
+========================================================== -->
+<div id="loading-screen" aria-hidden="true">
+  <div class="loader-truck">
+    <div class="loader-headlight"></div>
+    <div class="loader-headlight"></div>
+  </div>
+  <p class="loader-text">WARMING UP THE ENGINE…</p>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- =========================================================
+     PROGRESS BAR — fixed top, fills as user scrolls the journey
+========================================================== -->
+<div id="journey-progress" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div id="journey-progress-fill"></div>
+</div>
+
+<!-- =========================================================
+     SOUND TOGGLE — optional, off by default
+========================================================== -->
+<button id="sound-toggle" aria-pressed="false" aria-label="Toggle ambient sound">
+  <span class="sound-icon">🔇</span>
+</button>
+
+<!-- =========================================================
+     SCROLL-TO-TOP / REPLAY BUTTON (floating, appears after scroll)
+========================================================== -->
+<button id="scroll-top-btn" aria-label="Back to top">
+  <span>↑</span>
+</button>
+
+<main id="journey">
+
+  <!-- =========================================================
+       OPENING — darkness, truck silhouette, garage door reveal
+  ========================================================== -->
+  <section id="opening" class="section opening-section" aria-label="Opening">
+    <div class="stars"></div>
+    <div class="city-skyline" aria-hidden="true"></div>
+
+    <div class="garage-scene">
+      <div class="garage-door" id="garage-door">
+        <div class="garage-panel"></div>
+        <div class="garage-panel"></div>
+        <div class="garage-panel"></div>
+        <div class="garage-panel"></div>
+      </div>
+
+      <div class="truck-rig" id="truck-rig" aria-hidden="true">
+        <div class="truck-silhouette">
+          <div class="truck-cab"></div>
+          <div class="truck-bed"></div>
+          <div class="truck-wheel wheel-front"></div>
+          <div class="truck-wheel wheel-rear"></div>
+          <div class="headlight headlight-left" id="headlight-left"></div>
+          <div class="headlight headlight-right" id="headlight-right"></div>
+        </div>
+        <div class="headlight-beam beam-left"></div>
+        <div class="headlight-beam beam-right"></div>
+      </div>
+    </div>
+
+    <div class="opening-copy">
+      <h1 class="legacy-title">
+        <span class="title-line">THE LEGACY</span>
+        <span class="title-line title-line-accent">OF DAD</span>
+      </h1>
+      <p class="scroll-cue">Scroll to begin <span class="scroll-arrow">↓</span></p>
+    </div>
+
+    <!-- Secret workshop easter egg message -->
+    <div class="secret-message" id="secret-message" aria-live="polite">
+      <p>🔧 You found Dad's secret workshop.</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 1 — THE TECHNICIAN
+  ========================================================== -->
+  <section id="technician" class="section technician-section" aria-label="The Technician">
+    <div class="section-bg rooftop-bg" aria-hidden="true">
+      <div class="dish dish-1"></div>
+      <div class="dish dish-2"></div>
+      <div class="cable-line cable-1"></div>
+      <div class="cable-line cable-2"></div>
+      <div class="glow-panel panel-1"></div>
+      <div class="glow-panel panel-2"></div>
+      <div class="ladder"></div>
+      <div class="dust-particles" id="dust-particles"></div>
+    </div>
+
+    <div class="section-inner">
+      <p class="eyebrow">SECTION 01</p>
+      <h2 class="section-title">THE TECHNICIAN</h2>
+      <p class="section-sub">Every signal restored. Every problem solved. Every single time.</p>
+
+      <div class="floating-tools" aria-hidden="true">
+        <div class="float-tool tool-wrench">🔧</div>
+        <div class="float-tool tool-toolbox" id="toolbox-trigger">🧰</div>
+        <div class="float-tool tool-bolt">⚡</div>
+        <div class="float-tool tool-gear">⚙️</div>
+      </div>
+
+      <div class="tool-cards">
+        <button class="tool-card" data-tool="solver">
+          <span class="tool-card-icon">🧠</span>
+          <span class="tool-card-title">Problem Solver</span>
+        </button>
+        <button class="tool-card" data-tool="way">
+          <span class="tool-card-icon">🗺️</span>
+          <span class="tool-card-title">Always Finds A Way</span>
+        </button>
+        <button class="tool-card" data-tool="mode">
+          <span class="tool-card-icon">📡</span>
+          <span class="tool-card-title">Field Technician Mode</span>
+        </button>
+        <button class="tool-card" data-tool="different">
+          <span class="tool-card-icon">💪</span>
+          <span class="tool-card-title">Built Different</span>
+        </button>
+      </div>
+
+      <!-- Toolbox easter egg drawers -->
+      <div class="toolbox-modal" id="toolbox-modal" role="dialog" aria-modal="true" aria-label="Dad's toolbox" aria-hidden="true">
+        <div class="toolbox-modal-inner">
+          <button class="toolbox-close" id="toolbox-close" aria-label="Close toolbox">✕</button>
+          <h3>DAD'S TOOLBOX</h3>
+          <div class="drawer-list" id="drawer-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 2 — GAME DAY TUNNEL (Eagles / Lakers / Dodgers)
+  ========================================================== -->
+  <section id="game-day" class="section gameday-section" aria-label="Game Day Tunnel">
+    <div class="section-inner gameday-inner">
+      <p class="eyebrow">SECTION 02</p>
+      <h2 class="section-title">GAME DAY TUNNEL</h2>
+      <p class="section-sub">Three teams. One superfan.</p>
+    </div>
+
+    <!-- EAGLES WORLD -->
+    <div class="world eagles-world" data-world="eagles">
+      <div class="world-bg" aria-hidden="true">
+        <div class="stadium-lights light-1"></div>
+        <div class="stadium-lights light-2"></div>
+        <div class="smoke-wisp smoke-1"></div>
+        <div class="smoke-wisp smoke-2"></div>
+        <div class="feather feather-1">🪶</div>
+        <div class="feather feather-2">🪶</div>
+        <div class="feather feather-3">🪶</div>
+        <div class="tunnel-lines"></div>
+      </div>
+      <div class="world-content">
+        <span class="world-tag">MIDNIGHT GREEN</span>
+        <h3 class="world-title">EAGLES TERRITORY</h3>
+        <p class="world-copy">Tunnel smoke. Stadium lights. Sunday energy.</p>
+        <div class="interactive-object football" id="football-obj" tabindex="0" role="button" aria-label="Throw the football">🏈</div>
+        <div class="target-zone" id="target-zone">
+          <span>TARGET</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAKERS WORLD -->
+    <div class="world lakers-world" data-world="lakers">
+      <div class="world-bg" aria-hidden="true">
+        <div class="spotlight spot-1"></div>
+        <div class="spotlight spot-2"></div>
+        <div class="court-lines"></div>
+        <div class="banner banner-1"></div>
+        <div class="banner banner-2"></div>
+        <div class="confetti-field" id="confetti-field"></div>
+      </div>
+      <div class="world-content">
+        <span class="world-tag">PURPLE &amp; GOLD</span>
+        <h3 class="world-title">LAKERS ARENA</h3>
+        <p class="world-copy">Three dribbles. Buzzer beater. Lights out.</p>
+        <div class="interactive-object basketball" id="basketball-obj" tabindex="0" role="button" aria-label="Take the shot, click three times" data-clicks="0">🏀</div>
+        <p class="hint-text">Click 3 times to light it up</p>
+      </div>
+    </div>
+
+    <!-- DODGERS WORLD -->
+    <div class="world dodgers-world" data-world="dodgers">
+      <div class="world-bg" aria-hidden="true">
+        <div class="sunset-glow"></div>
+        <div class="scoreboard" id="scoreboard">
+          <span class="scoreboard-text">HOME RUN</span>
+        </div>
+        <div class="fireworks-field" id="fireworks-field"></div>
+      </div>
+      <div class="world-content">
+        <span class="world-tag">ROYAL BLUE</span>
+        <h3 class="world-title">DODGER STADIUM</h3>
+        <p class="world-copy">Sunset over the outfield. Crowd on its feet.</p>
+        <div class="interactive-object baseball" id="baseball-obj" tabindex="0" role="button" aria-label="Hit the home run">⚾</div>
+        <p class="hint-text">Click for the home run</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3 — STRENGTH ROOM
+  ========================================================== -->
+  <section id="strength" class="section strength-section" aria-label="Strength Room">
+    <div class="section-bg gym-bg" aria-hidden="true">
+      <div class="gym-fog"></div>
+      <div class="gym-light beam-1"></div>
+      <div class="gym-light beam-2"></div>
+      <div class="chain chain-1"></div>
+      <div class="chain chain-2"></div>
+      <div class="bench-press" id="bench-press">
+        <div class="barbell">
+          <div class="plate plate-l-1"></div>
+          <div class="plate plate-l-2"></div>
+          <div class="bar"></div>
+          <div class="plate plate-r-1"></div>
+          <div class="plate plate-r-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-inner">
+      <p class="eyebrow">SECTION 03</p>
+      <h2 class="section-title">STRENGTH ROOM</h2>
+      <p class="strength-line" data-reveal>Strength is not only measured in pounds.</p>
+      <p class="strength-line" data-reveal>It is measured by showing up every day.</p>
+
+      <div class="strength-meter-wrap">
+        <button class="dumbbell-btn" id="dumbbell-btn" aria-label="Hold to build strength">🏋️</button>
+        <div class="meter-track">
+          <div class="meter-fill" id="meter-fill"></div>
+        </div>
+        <p class="meter-label" id="meter-label">HOLD TO BUILD STRENGTH</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4 — BROTHERHOOD / FATHERHOOD
+  ========================================================== -->
+  <section id="brotherhood" class="section brotherhood-section" aria-label="Brotherhood">
+    <div class="section-inner">
+      <p class="eyebrow">SECTION 04</p>
+      <h2 class="section-title">THREE SONS. ONE FOUNDATION.</h2>
+      <p class="section-sub">Different paths. Same father. Same love.</p>
+    </div>
+
+    <div class="paths-stage" aria-hidden="true">
+      <svg class="paths-svg" viewBox="0 0 1000 600" preserveAspectRatio="none">
+        <path class="son-path path-1" d="M 150 600 C 150 400, 350 350, 500 300" />
+        <path class="son-path path-2" d="M 500 600 C 500 450, 500 380, 500 300" />
+        <path class="son-path path-3" d="M 850 600 C 850 400, 650 350, 500 300" />
+        <path class="unity-path" d="M 500 300 C 500 200, 500 120, 500 40" />
+      </svg>
+      <div class="path-glow merge-point"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 5 — LEGACY ROOM (final assembly)
+  ========================================================== -->
+  <section id="legacy" class="section legacy-section" aria-label="Legacy Room">
+    <div class="legacy-stage" aria-hidden="true">
+      <div class="legacy-symbol sym-toolbox">🧰</div>
+      <div class="legacy-symbol sym-headlights">🚛</div>
+      <div class="legacy-symbol sym-football">🏈</div>
+      <div class="legacy-symbol sym-basketball">🏀</div>
+      <div class="legacy-symbol sym-baseball">⚾</div>
+      <div class="legacy-symbol sym-dumbbell">🏋️</div>
+      <div class="legacy-symbol sym-paths">🛤️</div>
+
+      <div class="father-silhouette" id="father-silhouette">
+        <div class="figure figure-dad"></div>
+        <div class="figure figure-son figure-son-1"></div>
+        <div class="figure figure-son figure-son-2"></div>
+        <div class="figure figure-son figure-son-3"></div>
+        <div class="silhouette-glow"></div>
+      </div>
+    </div>
+
+    <div class="section-inner final-copy">
+      <p class="final-message">
+        Some heroes don't wear capes.<br>
+        They carry tool bags, work long days,<br>
+        show up when it matters,<br>
+        and come home to build a family.
+      </p>
+      <button class="replay-btn" id="replay-btn">REPLAY THE JOURNEY ↻</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- =========================================================
+     DAD JOKE GENERATOR — floating widget, available throughout
+========================================================== -->
+<div class="dad-joke-widget" id="dad-joke-widget">
+  <button class="dad-joke-btn" id="dad-joke-btn" aria-label="Get a dad joke">😄 DAD JOKE</button>
+  <div class="dad-joke-bubble" id="dad-joke-bubble" aria-live="polite"></div>
+</div>
+
+<!-- Confetti / fireworks canvas overlay for celebratory bursts -->
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+<!-- =========================================================
+     LIBRARIES — Lenis (smooth scroll), GSAP + ScrollTrigger
+========================================================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
